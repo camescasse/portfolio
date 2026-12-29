@@ -12,7 +12,7 @@ Live site: https://camescas.se/
 - Hanken Grotesk (Fontsource) and TX-02 (self-hosted, for labels and the nav)
 - Markdown content collection for the blog
 - pnpm
-- Docker + Nginx (for container deploys)
+- Cloudflare Pages
 
 ## Local development
 
@@ -60,10 +60,10 @@ pnpm plates rome night --frames --from rome:day
 
 The script writes to `art/plates/`. Git ignores `art/`.
 
-## Deploy (Coolify / Dockerfile)
+## Deploy (Cloudflare Pages)
 
-This repo includes a multi-stage `Dockerfile` that builds the Astro site and serves `dist/` with Nginx.
+Cloudflare Pages builds and deploys `main` on each push.
 
-- Dockerfile: `Dockerfile`
-- Nginx config: `nginx.conf`
-- Container port: `80`
+- Build command: `pnpm build`
+- Build output directory: `dist`
+- Environment variables: `NODE_VERSION=24`, `PNPM_VERSION=10.34.7`
